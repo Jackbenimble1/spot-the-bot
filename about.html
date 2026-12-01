@@ -2,43 +2,47 @@
 <html lang="en">
 <head>
     <meta charset="utf-8">
-    <title>Spot the Bot</title>
-    <link rel="stylesheet" href=style.css>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spot the Bot | About the Project</title>
+    <meta name="description" content="Spot the Bot is a fun interactive game that challenges you to tell the difference between human-written and AI-generated content.">
+    <link rel="stylesheet" href="style.css">
 </head>
-<body>
-	<div id="outer-wrapper">
-		<header id="top">
-			<h1>About us</h1>
-		</header>
-		<nav>
-			<ul>
-				<li><a href="index.html">Play</a></li>
+<body class="team-page">
+    <div class="page-shell">
+        <header class="site-header">
+            <div class="brand" aria-label="Spot the Bot about">Spot the Bot</div>
+            <nav class="main-nav" aria-label="Main navigation">
+                <a href="index.html" class="nav-link">Play</a>
                 <div class="dropdown">
-				<li><button class="dropbtn">Resources &#9660;</button></li>
-				<div class="dropdown-content">
-					<a href="#">Link 1</a>
-					<a href="#">Link 2</a>
-					<a href="#">Link 3</a>
-				</div><!--end dropdown-content-->
-				</div><!--end dropdown-->
-				<div class="dropdown">
-				<li><button class="dropbtn">About &#9660;</button></li>
-				<div class="dropdown-content">
-					<a href="#">About the Project</a>
-					<a href="#">Meet the Team</a>
-				</div><!--end dropdown-content-->
-				</div><!--end dropdown-->
-				<li><a href="contact.html">Contact</a></li>
-            </ul>
-		</nav>
-		<div id="content">
-			<h3>This is a heading</h3>
-				<p>This is paragraphical content</p>
-		</div> <!--end content-->
-		<footer>
-			<p>This is footer text</p>  
-		</footer>
-	</div> <!--end outer-wrapper-->
+                <a href="#" class="nav-link dropbtn">Resources &#9660;</a>
+                    <div class="dropdown-content">
+                    <a href="resources1.html">Link 1</a>
+                    <a href="resources2.html">Link 2</a>
+                    <a href="resources3.html">Link 3</a>
+                    </div> <!--end dropdown-content-->
+                </div> <!--end dropdown-->
+                <div class="dropdown">
+                <a href="#" class="nav-link active dropbtn">About &#9660;</a>
+                    <div class="dropdown-content">
+                    <a href="about.html">About the Project</a>
+                    <a href="team.html">Meet the Team</a>
+                    </div> <!--end dropdown-content-->
+                </div> <!--end dropdown-->
+                <a href="contact.html" class="nav-link">Contact</a>
+            </nav>
+        </header>
+
+        <main>
+            <section class="about" aria-labelledby="about-title">
+                <h1 id="about-title">About the Project</h1>
+                Text
+            </section>
+
+        </main>
+
+        <footer class="site-footer">
+            <p>Spot the Bot</p>
+        </footer>
+    </div>
 </body>
-  
 </html>

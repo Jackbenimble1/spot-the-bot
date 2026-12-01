@@ -13,8 +13,21 @@
             <div class="brand" aria-label="Spot the Bot home">Spot the Bot</div>
             <nav class="main-nav" aria-label="Main navigation">
                 <a href="index.html" class="nav-link active">Play</a>
-                <a href="resources.html" class="nav-link">Resources</a>
-                <a href="about.html" class="nav-link">About</a>
+                <div class="dropdown">
+                <a href="#" class="nav-link dropbtn">Resources &#9660;</a>
+                    <div class="dropdown-content">
+                    <a href="resources1.html">Link 1</a>
+                    <a href="resources2.html">Link 2</a>
+                    <a href="resources3.html">Link 3</a>
+                    </div> <!--end dropdown-content-->
+                </div> <!--end dropdown-->
+                <div class="dropdown">
+                <a href="#" class="nav-link dropbtn">About &#9660;</a>
+                    <div class="dropdown-content">
+                    <a href="about.html">About the Project</a>
+                    <a href="team.html">Meet the Team</a>
+                    </div> <!--end dropdown-content-->
+                </div> <!--end dropdown-->
                 <a href="contact.html" class="nav-link">Contact</a>
             </nav>
         </header>
@@ -45,8 +58,8 @@
                     </div>
                     <h2>Which response looks human?</h2>
                     <div class="answer-box">
-                        <button type="button" class="answer-option">Option A</button>
-                        <button type="button" class="answer-option">Option B</button>
+                        <button type="button" class="answer-option-a">Option A</button>
+                        <button type="button" class="answer-option-b">Option B</button>
                     </div>
                     <div class="score-row">
                         <span>Score</span>

@@ -1,54 +1,125 @@
-const samples = [
-    {
-        sampleNumber: 1,
-        knownOrigin: "human",
-        words: 43,
-        difficulty0to5: 4.994712,
-        sampleText:"Companies and insurers sections cars to be crash (and repair) friendly. Many new developments exist in the design of auto parts and components. New materials — including ultra-high-strength steel — help make vehicles safer. New challenges continue to present themselves, says Ford expert."
-    },
-    {
-        sampleNumber: 2,
-        knownOrigin: "human",
-        words: 46,
-        difficulty0to5: 4.91857,
-        sampleText: "Stuntman Monte Perlin has broken \"almost everything\" in his 25-year career. His films include \"Spider-Man,\" \"Star Trek, \"Terminator 3: Rise of the Machines\" One motorbike stunt involved jumping 70 feet at 60 mph into open car of moving train. Remotely controlled, burning ambulance flipped and barely missed him."
-    },
-    {
-      "sampleNumber": 3,
-      "knownOrigin": "human",
-      "words": 46,
-      "difficulty0to5": 1.830584,
-      "sampleText": "In most car-chase movies, the real star is the car, author says. The chase in \"The French Connection\" features a 1971 Pontiac LeMans. More than 300 stunt drivers were employed for the 1998 \"Ronin\" film. \"Bullitt\" is perennially voted one of the best car movies of all time."
-    },
-    {
-      "sampleNumber": 4,
-      "knownOrigin": "human",
-      "words": 50,
-      "difficulty0to5": 1.295474,
-      "sampleText": "Google unveiled a new home server called Nexus Q on its Google Play store. Google bills the globe-like device as \"the first social streaming player\" Nexus Q can be used to power speakers or be connected to a TV. The device is priced at $299 and will ship in July."
-    },
-    {
-      "sampleNumber": 5,
-      "knownOrigin": "human",
-      "words": 31,
-      "difficulty0to5": 4.753596,
-      "sampleText": "The FCC's new rules forbid Internet providers from blocking lawful content. Critics worried that the new Order would leave paid prioritization untouched. FCC: Reasonable network management shall not constitute unreasonable discrimination."
-    },
-    {
-      "sampleNumber": 6,
-      "knownOrigin": "human",
-      "words": 40,
-      "difficulty0to5": 3.315355,
-      "sampleText": "In Jamaica, thrill seekers tear through tropical forest in a bobsled on rails. Visitors to Busch Gardens in Tampa can play tug-of-war with Bengal tigers. At Piiholo Ranch on Maui take a ride on Hawaii's longest zip line."
-    },
-    {
-      "sampleNumber": 7,
-      "knownOrigin": "human",
-      "words": 53,
-      "difficulty0to5": 2.433376,
-      "sampleText": "Compact-camera makers are testing the waters with high-end features like GPS. Premium features like high-speed video aren't an easy sell in a tough economy. After years of growth, shipments of digital cameras are expected to decline in 2009. The company to dethrone here is Canon, leader of the compact camera market."
-    },
-];
+async function loadSamples() { //loading the json
+    const response = await fetch("samples.json");
+    const data = await response.json();
+        return data.samples;
+}
+
+loadSamples(); //calling the function. Please do not move this
+
+let samples = [];
+
+async function initializeGame() { //this is required to actually do anything
+    try { //it will try to load samples
+    samples = await loadSamples();
+    console.log(samples);
+  } catch (error) { //if it fails, do this instead
+    console.log("Unable to load samples")
+}
+}
+
+initializeGame() //call
+
+const currentGame = {
+  selectedDifficulty: "",
+  selectedSamples: [],
+  currentRound: 0,
+  roundResults: [],
+  isActive: false
+};
+
+function startGame(difficulty) {
+  const generatedGame = generateGame(difficulty);
+  currentGame.selectedDifficulty = difficulty;
+  currentGame.selectedSamples = generatedGame.selectedSamples;
+  currentGame.currentRound = 0;
+  currentGame.roundResults = [];
+  currentGame.isActive = true;
+}
+
+function submitAnswer(playerAnswer) {
+	if (currentGame.isActive === false) { //guard clause
+		return;
+		};
+	const sample = getCurrentSample();
+	const currentScore = evaluateAnswer(sample, playerAnswer);
+	const currentAnswer = {
+		score: currentScore,
+		answer: playerAnswer,
+		sample: sample
+	};
+	currentGame.roundResults.push(currentAnswer);
+	advanceRound();
+}
+
+function advanceRound() {
+  currentGame.currentRound++;
+}
+
+function getCurrentSample() {
+    return currentGame.selectedSamples[currentGame.currentRound];
+}
+function getSelectedDifficulty () {
+		const selectedDifficulty = document.querySelector('input[name="difficulty"]:checked');
+			return selectedDifficulty.value;
+}
+
+function handleStartClick() { //what happens when you press the start game button
+	const selectedDifficulty = getSelectedDifficulty ();
+	startGame(selectedDifficulty);
+  displayCurrentSample();
+  trackRounds();
+  difficultyButton.hidden = true;
+  startButton.hidden = true;
+  aiButton.hidden = false;
+  humanButton.hidden = false;
+}
+
+function displayCurrentSample() {
+  const sample = getCurrentSample();
+  sampleText.textContent = sample.sampleText;
+
+}
+
+function trackRounds() {
+  roundCounter.textContent = `Round ${currentGame.currentRound + 1} of ${totalRounds}`;
+
+}
+
+function answerAI () {
+      submitAnswer("ai")
+}
+
+function answerHuman () {
+      submitAnswer("human")
+}
+
+
+//Starting drawing buttons
+
+const difficultyButton = document.querySelector("#difficulty");
+const startButton = document.querySelector("#start-button");
+const aiButton = document.querySelector("#ai-button");
+const humanButton = document.querySelector("#human-button");
+
+//Hiding elements
+
+aiButton.hidden = true;
+humanButton.hidden = true;
+
+//drawing other elements
+
+const sampleText = document.querySelector("#sample-text");
+const roundCounter = document.querySelector("#round-counter");
+const totalRounds = 5;
+const correctnessFeedback = document.querySelector("#correctness-feedback");
+const correctAnswer = document.querySelector("#correct-answer");
+
+//event listeners
+
+startButton.addEventListener("click", handleStartClick);
+aiButton.addEventListener("click", answerAI);
+humanButton.addEventListener("click", answerHuman);
+
 const fallbackSets = {
   easy: [
     {
@@ -177,7 +248,7 @@ const difficultyRanges = {
     },
 
 }
-
+/*
 const roundResults = [];
 
 const currentSample = samples[Math.floor(Math.random() * samples.length)];
@@ -192,10 +263,8 @@ const roundResult = {
     score: roundScore
  
 };
-
+*/
 roundResults.push(roundResult);
-
-
 
 function generateSampleSet() {
 const selectedSamples = []; //this will be our chosen set
@@ -272,18 +341,20 @@ for (let i = roll.selectedSamples.length - 1; i > 0; i--) { //randomizing
 
     return roll;
 }
-console.log(attempts)
+//console.log(attempts)
 
 function evaluateAnswer(sample, playerAnswer) {
     const isCorrect = sample.knownOrigin === playerAnswer;
     let score;
 
     if (isCorrect) {
-        console.log("Correct!"); //assigning a score of 1 or 0 to correct/incorrect answers
-        score = 1;
+        correctnessFeedback.textContent = "Correct!";
+        correctAnswer.textContent = "This was " + [sample.knownOrigin]
+        score = 1; //assigning a score of 1 or 0 to correct/incorrect answers
 
     } else {
-        console.log("Incorrect!");
+        correctnessFeedback.textContent = "Incorrect!";
+        correctAnswer.textContent = "This was " + [sample.knownOrigin];
         score = 0;
     }
 
@@ -296,7 +367,7 @@ function evaluateAnswer(sample, playerAnswer) {
         return score;
 }
 
-
+/*
 let counter = 0;
 let avgRoundScore;
 
@@ -317,3 +388,4 @@ let percentageCorrect = avgRoundScore * 100 //as we are using a 0-1 scale, we mu
 console.log("You got " + percentageCorrect +"% correct!"); //giving final percentage.
 
 console.log (currentSample);
+*/

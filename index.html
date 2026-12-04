@@ -4,6 +4,7 @@
     <meta charset="utf-8">
     <title>Spot the Bot</title>
     <link rel="stylesheet" href=style.css>
+	<script src="js/game.js" defer></script> <!--making sure the script loads after the html-->
 </head>
 <body>
 	<div id="outer-wrapper">
@@ -35,6 +36,29 @@
 			<h3>This is a heading</h3>
 				<p>This is paragraphical content</p>
 		</div> <!--end content-->
+		<div id="difficulty">
+			<label>
+			<input type="radio" name="difficulty" value="easy">
+			Easy
+			</label>
+			<label>
+			<input type="radio" name="difficulty" value="medium" checked>
+			Medium
+			</label>
+			<label>
+			<input type="radio" name="difficulty" value="hard">
+			Hard
+			</label>
+		</div> 
+			<h3 id="round-counter"></h3>
+			<p id="sample-text"></p> <!--This is where the selected sample will appear-->
+		<div>
+			<button  id="start-button">Start Game</button>
+			<button  id="ai-button">This is AI-generated</button>
+			<button  id="human-button">This is human-written</button>
+			<p id="correctness-feedback"></p> <!--correct/incorrect-->
+			<p id="correct-answer"></p> <!--human/ai-->
+		</div>
 		<footer>
 			<p>This is footer text</p>  
 		</footer>

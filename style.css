@@ -238,6 +238,9 @@ button {
     border-bottom-right-radius: 36px; /*angled corners*/
     border-top-left-radius: 36px; /*angled corners*/
     padding: 40px;
+    box-shadow:
+        -5px -5px 25px var(--neon-cyan),
+        5px 5px 25px var(--neon-magenta);
 }
 
 .eyebrow {

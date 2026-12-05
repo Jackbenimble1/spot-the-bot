@@ -624,3 +624,117 @@ input[type=submit]:hover {
         grid-template-columns: 1fr;
     }
 }
+/*Resources Page Card Grid Latyout*/
+
+.resources-intro {
+    max-width: 560px;
+    margin-top: 12px;
+    color: var(--text);
+    line-height: 1.7;
+}
+
+.resources-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+    margin-top: 32px;
+}
+
+.resource-card {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 24px 22px;
+    background-color: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: 0;
+    corner-shape: bevel;
+    border-top-left-radius: var(--bevel-card);
+    border-bottom-right-radius: var(--bevel-card);
+    text-decoration: none;
+    color: var(--text);
+    transition: transform var(--transition-speed) ease,
+                border-color var(--transition-speed) ease,
+                box-shadow var(--transition-speed) ease;
+}
+
+.resource-tag {
+    align-self: flex-start;
+    padding: 4px 8px;
+    border-radius: 0;
+    border: 1px solid var(--border);
+    font-family: var(--font-display);
+    font-size: var(--font-size-label);
+    font-weight: bold;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text-label);
+}
+
+.resource-card h2 {
+    margin: 0;
+    font-family: var(--font-body);
+    font-size: 20px;
+    color: var(--text-heading);
+}
+
+.resource-card p {
+    margin: 0;
+    color: var(--text-secondary);
+    line-height: 1.7;
+}
+
+.resource-domain {
+    margin-top: auto;
+    padding-top: 8px;
+    font-family: var(--font-display);
+    font-size: var(--font-size-status);
+    letter-spacing: 2px;
+    color: var(--neon-cyan);
+}
+
+/* Hover and Keyboard Focus States */
+.resource-card:hover,
+.resource-card:focus-visible {
+    transform: translateY(-1px);
+    border-color: var(--neon-cyan);
+    box-shadow: 0 0 10px var(--neon-cyan), 0 0 30px rgba(0, 217, 255, 0.35);
+    outline: none;
+}
+
+/* Alternate Magenta Accent on Even Cards */
+.resource-card:nth-child(even) .resource-domain {
+    color: var(--neon-magenta);
+}
+
+.resource-card:nth-child(even):hover,
+.resource-card:nth-child(even):focus-visible {
+    border-color: var(--neon-magenta);
+    box-shadow: 0 0 10px var(--neon-magenta), 0 0 30px rgba(255, 0, 157, 0.35);
+}
+
+/* Fallback for browsers without corner-shape: bevel */
+@supports not (corner-shape: bevel) {
+    .resource-card {
+        border-radius: 0;
+    }
+}
+
+/* Responsive Breakpoint */
+@media (max-width: 800px) {
+    .resources-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Reduced Motion Accessibility */
+@media (prefers-reduced-motion: reduce) {
+    .resource-card {
+        transition: none;
+    }
+
+    .resource-card:hover,
+    .resource-card:focus-visible {
+        transform: none;
+    }
+}

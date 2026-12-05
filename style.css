@@ -24,6 +24,7 @@
     --secondary-text: #A8A0BB;
     --label-text: #A19BB5;
     --deep-violet:#4A235D;
+    --status-text:#B9A9D0;
 }
 
 * {
@@ -333,12 +334,12 @@ button {
 }
 
 .hero-panel {
-    background: linear-gradient(180deg, var(--page-bg-bottom) 0%, var(--page-bg) 100%);
-    color: var(--surface);
+    background: var(--dark-plum);
+    color: var(--primary-text);
+    border: 1px solid var(--deep-violet);
     corner-shape: bevel; /*angled corners*/
     border-bottom-right-radius: 24px; /*angled corners*/
     border-top-left-radius: 24px; /*angled corners*/
-    box-shadow: 5px 5px 3px var(--box-shadow2);
     padding: 22px;
 }
 
@@ -379,22 +380,24 @@ button {
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    background: rgba(47, 91, 255, 0.08);
-    color: var(--primary-dark);
-    border-radius: 999px;
+    background: transparent;
+    color: var(--status-text);
+    border-radius: 0;
     padding: 8px 12px;
-    font-size: 0.8rem;
-    font-weight: 700;
-    letter-spacing: 0.04em;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    font-family: monospace;
+    text-transform: uppercase;
 }
 
 .status-dot {
     display: inline-block;
-    width: 10px;
-    height: 10px;
+    width: 8px;
+    height: 8px;
     border-radius: 50%;
-    background: var(--box-shadow);
-    box-shadow: 0 0 0 4px rgba(37, 194, 106, 0.15);
+    background: var(--neon-cyan);
+    box-shadow: var(--neon-cyan) 0 0 10px;
 }
 
 .hero-panel h2 {

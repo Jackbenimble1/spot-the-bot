@@ -101,6 +101,9 @@ button {
 }
 
 .page-shell {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
     max-width: 1200px;
     margin: 0 auto;
     padding: 24px 20px 48px;
@@ -613,7 +616,7 @@ input[type=submit]:hover {
 }
 
 .site-footer {
-    margin-top: 32px;
+    margin-top: auto;
     text-align: center;
     color: var(--surface);
     font-weight: 600;

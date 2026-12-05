@@ -21,6 +21,8 @@
     --primary-text: #E9E4F4;
     --heading-text: #FFD5F2;
     --electric-blue: #007DFF;
+    --secondary-text: #A8A0BB;
+    --label-text: #A19BB5;
 }
 
 * {
@@ -97,21 +99,23 @@ button {
     align-items: center;
     justify-content: space-between;
     gap: 20px;
-    background: var(--surface);
+    background: var(--dark-violet);
+    border: var(--neon-cyan) solid 1px;
     corner-shape: bevel; /*angled corners*/
     border-bottom-right-radius: 24px; /*angled corners*/
     border-top-left-radius: 24px; /*angled corners*/
-    box-shadow: 5px 5px 3px var(--box-shadow);
+    box-shadow: inset 0 0 5px var(--neon-cyan), 0 0 15px var(--neon-cyan);
     padding: 18px 24px;
     margin-bottom: 32px;
 }
 
 .brand {
-    font-family: Courier, monospace;
-    font-size: 1.6rem;
-    font-weight: 700;
-    letter-spacing: 0.04em;
-    color: var(--page-bg-bottom);
+    font-family: monospace;
+    font-weight: bold;
+    font-size: 26px;
+    letter-spacing: 3px;
+    text-shadow: var(--neon-cyan) 0 0 10px;
+    color: var(--neon-cyan);
 }
 
 .main-nav {
@@ -121,18 +125,26 @@ button {
 }
 
 .nav-link {
+    font-family: monospace;
+    font-size: 14px;
+    letter-spacing: 2px;
+    background-color: transparent;
     padding: 10px 16px;
     corner-shape: bevel; /*angled corners*/
+    border: 1px solid transparent;
     border-bottom-right-radius: 12px; /*angled corners*/
     border-top-left-radius: 12px; /*angled corners*/
-    color: var(--page-bg-bottom);
-    font-weight: 600;
+    color: var(--secondary-text);
+    font-weight: bold;
+    text-transform: uppercase;
     transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
 }
 
 .nav-link.active {
-    background: var(--page-bg-bottom);
-    color: var(--surface);
+    background: transparent;
+    border-color: var(--neon-cyan);
+    box-shadow: var(--neon-cyan) 0 0 8px;
+    color: var(--neon-cyan);
     corner-shape: bevel; /*angled corners*/
     border-bottom-right-radius: 12px; /*angled corners*/
     border-top-left-radius: 12px; /*angled corners*/
@@ -141,12 +153,13 @@ button {
 
 .nav-link:hover,
 .nav-link.active:hover {
-    background: var(--page-bg);
-    color: var(--surface);
+    background: var(--neon-cyan);
+    border-color: var(--neon-cyan);
+    color: var(--midnight-black);
     corner-shape: bevel; /*angled corners*/
     border-bottom-right-radius: 12px; /*angled corners*/
     border-top-left-radius: 12px; /*angled corners*/
-    box-shadow: 5px 5px 3px var(--box-shadow2);
+    box-shadow: var(--neon-cyan) 0 0 10px, var(--neon-cyan) 0 0 30px;
     transform: translateY(-1px);
 }
 
@@ -221,12 +234,13 @@ button {
 }
 
 .eyebrow {
+    font-family: monospace;
+    font-weight: bold;
     margin: 0 0 12px;
-    color: var(--page-bg);
-    font-size: 0.8rem;
-    letter-spacing: 0.12em;
+    color: var(--label-text);
+    font-size: 14px;
+    letter-spacing: 2px;
     text-transform: uppercase;
-    font-weight: 700;
 }
 
 .hero-copy h1 {
@@ -241,10 +255,12 @@ button {
 }
 
 .intro-text {
+    font-family: Arial, sans-serif;
+    font-size: 16px;
+    letter-spacing: 2px;
     margin: 18px 0 0;
     max-width: 560px;
-    color: var(--page-bg);
-    font-size: 1.08rem;
+    color: var(--secondary-text);
     line-height: 1.7;
 }
 

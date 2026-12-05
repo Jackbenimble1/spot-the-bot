@@ -166,8 +166,6 @@ button {
 /* Dropdown Button */
 .dropbtn {
     padding: 10px 16px;
-    background-color: var(--surface);
-    color: var(--page-bg-bottom);
     border: none;
 }
 
@@ -180,13 +178,14 @@ button {
 /* Dropdown Content (Hidden by Default) */
 .dropdown-content {
     corner-shape: bevel; /*angled corners*/
+    border: var(--neon-cyan) solid 1px;
     border-bottom-right-radius: 12px; /*angled corners*/
     border-top-left-radius: 12px; /*angled corners*/
     display: none;
     position: absolute;
-    background-color: var(--muted);
+    background-color: var(--dark-violet);
     min-width: 140px;
-    box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+    box-shadow: var(--neon-cyan) 0 0 15px;
     z-index: 1;
 }
 
@@ -195,17 +194,22 @@ button {
     corner-shape: bevel; /*angled corners*/
     border-bottom-right-radius: 12px; /*angled corners*/
     border-top-left-radius: 12px; /*angled corners*/
-    color: var(--page-bg);
     padding: 12px 16px;
     text-decoration: none;
     display: block;
+    font-family: monospace;
+    font-size: 14px;
+    font-weight: bold;
+    color: var(--secondary-text);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
 }
 
 /* Change color of dropdown links on hover */
 .dropdown-content a:hover {
-    background-color: var(--page-bg);
-    color: var(--surface);
-    transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+    background-color: var(--neon-cyan);
+    color: var(--midnight-black);
 }
 
 /* Show the dropdown menu on hover */

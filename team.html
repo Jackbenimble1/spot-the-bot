@@ -2,66 +2,65 @@
 <html lang="en">
 <head>
     <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Spot the Bot | Meet the Team</title>
-    <link rel="stylesheet" href=style.css>
+    <meta name="description" content="Spot the Bot is a fun interactive game that challenges you to tell the difference between human-written and AI-generated content.">
+    <link rel="stylesheet" href="style.css">
 </head>
-
-<body>
-	<div id="outer-wrapper">
-
-		<header id="top">
-			<h1>Spot the Bot!</h1>
-		</header>
-
-		<nav>
-			<ul>
-				<li><a href="index.html">Play</a></li>
+<body class="team-page">
+    <div class="page-shell">
+        <header class="site-header">
+            <div class="brand" aria-label="Spot the Bot team">Spot the Bot</div>
+            <nav class="main-nav" aria-label="Main navigation">
+                <a href="index.html" class="nav-link">Play</a>
                 <div class="dropdown">
-				<li><button class="dropbtn">Resources &#9660;</button></li>
-				<div class="dropdown-content">
-					<a href="resources1.html">Link 1</a>
-					<a href="resources2.html">Link 2</a>
-					<a href="resources3.html">Link 3</a>
-				</div><!--end dropdown-content-->
-				</div><!--end dropdown-->
-				<div class="dropdown">
-				<li><button style="background-color:#abb7cf;color:#3e4d73;border-style:solid;border-width:medium;border-color:#3e4d73;" class="dropbtn">About &#9660;</button></li>
-				<div class="dropdown-content">
-					<a href="about.html">About the Project</a>
-					<a style="background-color:#abb7cf;color:#3e4d73;border-style:solid;border-width:medium;border-color:#3e4d73;" href="team.html">Meet the Team</a>
-				</div><!--end dropdown-content-->
-				</div><!--end dropdown-->
-				<li><a href="contact.html">Contact</a></li>
-            </ul>
-		</nav>
+                <a href="#" class="nav-link dropbtn">Resources &#9660;</a>
+                    <div class="dropdown-content">
+                    <a href="resources1.html">Link 1</a>
+                    <a href="resources2.html">Link 2</a>
+                    <a href="resources3.html">Link 3</a>
+                    </div> <!--end dropdown-content-->
+                </div> <!--end dropdown-->
+                <div class="dropdown">
+                <a href="#" class="nav-link active dropbtn">About &#9660;</a>
+                    <div class="dropdown-content">
+                    <a href="about.html">About the Project</a>
+                    <a href="team.html">Meet the Team</a>
+                    </div> <!--end dropdown-content-->
+                </div> <!--end dropdown-->
+                <a href="contact.html" class="nav-link">Contact</a>
+            </nav>
+        </header>
 
-		<div id="content">
-			<h2>Meet the Team</h2>
-				<div id="bio">
+        <main>
+            <section class="bio" aria-labelledby="team-title">
+                <h1 id="team-title">Meet the Team</h1>
+                <br>
+                <div class="bio-panel" aria-label="Team member bio">
                     <img src="image/ski.jpg">
-                    <h3>Ian Blyth</h3><br>
+                    <h2>Ian Blyth</h2>
                     <p>Ian's bio</p>
-                </div> <!--end bio-->
+                </div>
                 <br>
-                <div id="bio">
+                <div class="bio-panel" aria-label="Team member bio">
                     <img src="image/ski.jpg">
-                    <h3>Duncan Lyle</h3><br>
-                    <p>Duncan's bio</p><br>
-                </div> <!--end bio-->
+                    <h2>Duncan Lyle</h2>
+                    <p>Duncan's bio</p>
+                </div>
                 <br>
-                <div id="bio">
+                <div class="bio-panel" aria-label="Team member bio">
                     <img src="image/ski.jpg">
-                    <h3>Frederick Yampolsky</h3><br>
+                    <h2>Frederick Yampolsky</h2>
                     <p>Fred's bio</p>
-                </div> <!--end bio-->
-		</div> <!--end content-->
+                </div>
+            </section>
 
-		<footer>
-			<p>This is footer text</p>  
-            <br>
-		</footer>
+        </main>
 
-	</div> <!--end outer-wrapper-->
+        <footer class="site-footer">
+            <p>Spot the Bot</p>
+            <p>&#0169; 2026</p>
+        </footer>
+    </div>
 </body>
-  
 </html>

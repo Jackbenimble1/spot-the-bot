@@ -2,42 +2,40 @@
 <html lang="en">
 <head>
     <meta charset="utf-8">
-    <title>Spot the Bot | Contact</title>
-    <link rel="stylesheet" href=style.css>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spot the Bot | Contact Us</title>
+    <meta name="description" content="Spot the Bot is a fun interactive game that challenges you to tell the difference between human-written and AI-generated content.">
+    <link rel="stylesheet" href="style.css">
 </head>
-
-<body>
-	<div id="outer-wrapper">
-
-		<header id="top">
-			<h1>Spot the Bot!</h1>
-		</header>
-
-		<nav>
-			<ul>
-				<li><a href="index.html">Play</a></li>
+<body class="team-page">
+    <div class="page-shell">
+        <header class="site-header">
+            <div class="brand" aria-label="Spot the Bot contact">Spot the Bot</div>
+            <nav class="main-nav" aria-label="Main navigation">
+                <a href="index.html" class="nav-link">Play</a>
                 <div class="dropdown">
-				<li><button class="dropbtn">Resources &#9660;</button></li>
-				<div class="dropdown-content">
-					<a href="resources1.html">Link 1</a>
-					<a href="resources2.html">Link 2</a>
-					<a href="resources3.html">Link 3</a>
-				</div><!--end dropdown-content-->
-				</div><!--end dropdown-->
-				<div class="dropdown">
-				<li><button class="dropbtn">About &#9660;</button></li>
-				<div class="dropdown-content">
-					<a href="about.html">About the Project</a>
-					<a href="team.html">Meet the Team</a>
-				</div><!--end dropdown-content-->
-				</div><!--end dropdown-->
-				<li><a style="background-color:#abb7cf;color:#3e4d73;border-style:solid;border-width:medium;border-color:#3e4d73;" href="contact.html">Contact</a></li>
-            </ul>
-		</nav>
+                <a href="#" class="nav-link dropbtn">Resources &#9660;</a>
+                    <div class="dropdown-content">
+                    <a href="resources1.html">Link 1</a>
+                    <a href="resources2.html">Link 2</a>
+                    <a href="resources3.html">Link 3</a>
+                    </div> <!--end dropdown-content-->
+                </div> <!--end dropdown-->
+                <div class="dropdown">
+                <a href="#" class="nav-link dropbtn">About &#9660;</a>
+                    <div class="dropdown-content">
+                    <a href="about.html">About the Project</a>
+                    <a href="team.html">Meet the Team</a>
+                    </div> <!--end dropdown-content-->
+                </div> <!--end dropdown-->
+                <a href="contact.html" class="nav-link active">Contact</a>
+            </nav>
+        </header>
 
-		<div id="content">
-			<h2>Contact Us</h2>
-				<div id="content-p">
+        <main>
+            <section class="contact" aria-labelledby="contact-title">
+                <h1 id="contact-title">Contact Us</h1>
+                <div id="content-p">
 				<p><form>
 					<label for="name"><b>Name:</b></label><br>
 					<input type="text" id="name" name="name"><br><br>
@@ -54,20 +52,22 @@
 					</div>
 					<br>
 					<label for="subject"><b>Subject:</b></label><br>
-					<input type="text" id="subject" name="subject" maxlength="99"><br>
+					<input type="text" id="subject" name="subject" maxlength="99"><br><br>
 					<label for="message"><b>Message:</b></label><br>
-					<textarea id="message" name="message" rows="15" cols="50"></textarea><br><br>
+					<textarea id="message" name="message" rows="15" cols="80"></textarea><br><br>
 					<input type="submit" value="Submit">
 				</form></p>
 				</div> <!--end content-p-->
-		</div> <!--end content-->
+            </section>
 
-		<footer>
-			<p>This is footer text</p>  
-			<br>
-		</footer>
+        </main>
 
-	</div> <!--end outer-wrapper-->
+        <footer class="site-footer">
+            <p>Spot the Bot</p>
+			<p>&#0169; 2026</p>
+        </footer>
+    </div>
+
 <script>
 var x, i, j, l, ll, selElmnt, a, b, c;
 /*look for any elements with the class "custom-select":*/
@@ -149,5 +149,4 @@ then close all select boxes:*/
 document.addEventListener("click", closeAllSelect);
 </script>
 </body>
-  
 </html>

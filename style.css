@@ -231,9 +231,13 @@ button {
 
 .hero-copy h1 {
     margin: 0;
-    font-size: clamp(2.6rem, 5vw, 4.4rem);
+    font-family: monospace;
+    font-weight: bold;
+    font-size: clamp(32px, 6vw, 64px);
     line-height: 1.08;
-    color: var(--page-bg-bottom);
+    letter-spacing: 5px;
+    color: var(--heading-text);
+    text-shadow: 0 0 5px var(--neon-magenta), 0 0 15px var(--neon-magenta), 0 0 40px var(--neon-magenta);
 }
 
 .intro-text {

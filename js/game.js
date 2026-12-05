@@ -1,5 +1,5 @@
 async function loadSamples() { //loading the json
-    const response = await fetch("samples.json");
+    const response = await fetch("js/data/samples.json");
     const data = await response.json();
         return data.samples;
 }

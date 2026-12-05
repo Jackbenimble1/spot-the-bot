@@ -165,7 +165,12 @@ function displayFinalScore() {
   finalScore.textContent = "You got " + percentageCorrect +"% correct!"; //giving final percentage.
 }
 
+function handlePlayNow() {
+  gameInterface.hidden = false;
+  previewInterface.hidden = true;
+  return;
 
+}
 
 //Starting drawing buttons
 
@@ -173,8 +178,10 @@ const difficultyButton = document.querySelector("#difficulty");
 const startButton = document.querySelector("#start-button");
 const aiButton = document.querySelector("#ai-button");
 const humanButton = document.querySelector("#human-button");
-const nextRoundButton = document.querySelector("#next-round")
-const playAgainButton = document.querySelector("#play-again")
+const nextRoundButton = document.querySelector("#next-round");
+const playAgainButton = document.querySelector("#play-again");
+const playNowButton = document.querySelector("#play-now-button");
+const previewInterface = document.querySelector("#preview-interface")
 
 //drawing other elements
 
@@ -192,8 +199,9 @@ const gameInterface = document.querySelector("#game-interface");
 startButton.addEventListener("click", handleStartClick);
 aiButton.addEventListener("click", answerAI);
 humanButton.addEventListener("click", answerHuman);
-nextRoundButton.addEventListener("click", handleNextRound)
-playAgainButton.addEventListener("click", handlePlayAgain)
+nextRoundButton.addEventListener("click", handleNextRound);
+playAgainButton.addEventListener("click", handlePlayAgain);
+playNowButton.addEventListener("click", handlePlayNow);
 
 //Hiding elements
 

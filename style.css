@@ -1,5 +1,5 @@
 :root {
-    --page-bg: #0a0c21;
+    --page-bg: var(--midnight-black)
     --page-bg-bottom: #17223f;
     --surface: #a1a1a1;
     --surface-alt: #f5f8ff;
@@ -12,6 +12,14 @@
     --box-shadow: #B640D9;
     --box-shadow2: #2F9FC7;
     --shadow: rgba(44, 73, 143, 0.12);
+    --neon-cyan: #00D9FF;
+    --neon-magenta: #FF009D;
+    --midnight-black: #080610;
+    --dark-violet: #100B1C;
+    --dark-plum: #100817;
+    --atmospheric-purple: #310B35;
+    --primary-text: #E9E4F4;
+    --heading-text: #FFD5F2;
 }
 
 * {
@@ -20,9 +28,14 @@
 
 body {
     margin: 0;
-    font-family: Verdana, Arial, sans-serif;
-    background: linear-gradient(180deg, var(--page-bg-bottom) 0%, var(--page-bg) 100%);
-    color: var(--text);
+    font-family: Arial, sans-serif;
+    background: var(--midnight-black);
+    color: var(--primary-text);
+    line-height: 1.7;
+    background-image: 
+        radial-gradient(ellipse at bottom, var(--atmospheric-purple), transparent 65%);
+        linear-gradient(90deg, rgba(117, 76, 157, 0.09) 1px);
+        background-size: 40px 40px, 40px 40px, 100% 100%;
 }
 
 img {

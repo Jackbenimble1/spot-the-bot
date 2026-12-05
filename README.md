@@ -1,6 +1,6 @@
 # spot-the-bot
 
-<p>Please use one style sheet! You can do that like this:</p>
+<p>Please use one style sheet! You can do that like this:</p> .
 
 ```
 /* Shared across all pages */

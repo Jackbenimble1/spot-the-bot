@@ -332,25 +332,6 @@ button {
     box-shadow: var(--neon-magenta) 0 0 10px, var(--neon-magenta) 0 0 30px;
 }
 
-.feature-list {
-    margin: 28px 0 0;
-    padding: 0;
-    list-style: none;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-}
-
-.feature-list li {
-    background: #edf3ff;
-    color: var(--primary-dark);
-    border: 1px solid var(--border);
-    border-radius: 999px;
-    padding: 8px 12px;
-    font-size: 0.9rem;
-    font-weight: 600;
-}
-
 .hero-panel {
     background: linear-gradient(180deg, var(--page-bg-bottom) 0%, var(--page-bg) 100%);
     color: var(--surface);

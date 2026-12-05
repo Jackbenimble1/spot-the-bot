@@ -8,7 +8,6 @@
     <link rel="stylesheet" href="style.css">
 	<script src="js/game.js" defer></script> <!--making sure the script loads after the html-->
 </head>
-</head>
 <body class="home-page">
     <div class="page-shell">
         <header class="site-header">
@@ -49,6 +48,7 @@
                 </div>
 
                 <div class="hero-panel" aria-label="Game preview">
+                <div id="preview-interface">
                     <div class="panel-header">
                         <span class="status-dot"></span>
                         <span>Round 01</span>
@@ -58,10 +58,12 @@
                         <button type="button" class="answer-option-a">Option A</button>
                         <button type="button" class="answer-option-b">Option B</button>
                     </div>
+                    
                     <div class="score-row">
                         <span>Score</span>
                         <strong>0</strong>
                     </div>
+                </div>
                 </div>
             </section>
 

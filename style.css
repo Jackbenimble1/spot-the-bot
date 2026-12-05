@@ -1,5 +1,5 @@
 :root {
-    --page-bg: var(--midnight-black)
+    --page-bg: var(--midnight-black);
     --page-bg-bottom: #17223f;
     --surface: #a1a1a1;
     --surface-alt: #f5f8ff;
@@ -20,6 +20,7 @@
     --atmospheric-purple: #310B35;
     --primary-text: #E9E4F4;
     --heading-text: #FFD5F2;
+    --electric-blue: #007DFF;
 }
 
 * {
@@ -32,10 +33,43 @@ body {
     background: var(--midnight-black);
     color: var(--primary-text);
     line-height: 1.7;
-    background-image: 
-        radial-gradient(ellipse at bottom, var(--atmospheric-purple), transparent 65%);
-        linear-gradient(90deg, rgba(117, 76, 157, 0.09) 1px);
-        background-size: 40px 40px, 40px 40px, 100% 100%;
+    isolation: isolate;
+ background-image:
+    linear-gradient(rgba(117, 76, 157, 0.09) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(117, 76, 157, 0.09) 1px, transparent 1px),
+    radial-gradient(ellipse at bottom, var(--atmospheric-purple), transparent 65%);
+background-size: 40px 40px, 40px 40px, 100% 100%;
+}
+
+
+body::before {
+    content: "";
+    position: fixed;
+    width: 400px;
+    height: 400px;
+    background-color: var(--neon-magenta);
+    bottom: 0;
+    left: 0;
+    mix-blend-mode: screen;
+    filter:blur(120px);
+    opacity: 0.32;
+    pointer-events: none;
+    z-index: -1;
+}
+
+body::after {
+    content: "";
+    position: fixed;
+    width: 400px;
+    height: 400px;
+    background-color: var(--electric-blue);
+    mix-blend-mode: screen;
+    top: 0;
+    right: 0;
+    filter:blur(120px);
+    opacity: 0.32;
+    pointer-events: none;
+    z-index: -1;
 }
 
 img {

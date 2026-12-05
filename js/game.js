@@ -48,11 +48,40 @@ function submitAnswer(playerAnswer) {
 		sample: sample
 	};
 	currentGame.roundResults.push(currentAnswer);
+  humanButton.hidden = true;
+  aiButton.hidden = true;
+  nextRoundButton.hidden = false;
 	advanceRound();
+}
+
+function handleNextRound () {
+    if (currentGame.isActive === false) { //guard clause
+      roundCounter.textContent = ""
+		  sampleText.textContent = "Game Complete!"
+      humanButton.hidden = true;
+      aiButton.hidden = true;
+      nextRoundButton.hidden = true
+      correctnessFeedback.textContent = "";
+      correctAnswer.textContent = ""; //sets the fields to blank
+      displayFinalScore();
+      finalScore.hidden = false
+      return;
+		  };
+    correctnessFeedback.textContent = "";
+    correctAnswer.textContent = ""; //sets the fields to blank
+    trackRounds();
+    displayCurrentSample();
+    humanButton.hidden = false;
+    aiButton.hidden = false;
+    nextRoundButton.hidden = true;
+
 }
 
 function advanceRound() {
   currentGame.currentRound++;
+  if (currentGame.currentRound >= 5) {
+        currentGame.isActive = false; //terminates the game after 5 rounds
+    }
 }
 
 function getCurrentSample() {
@@ -74,6 +103,18 @@ function handleStartClick() { //what happens when you press the start game butto
   humanButton.hidden = false;
 }
 
+function handlePlayAgain() {
+  aiButton.hidden = true;
+  humanButton.hidden = true;
+  nextRoundButton.hidden = true;
+  finalScore.hidden = true;
+  playAgainButton.hidden = true;
+  sampleText.textContent = "";
+  roundSummary.textContent = "";
+  difficultyButton.hidden = false;
+  startButton.hidden = false;
+}
+
 function displayCurrentSample() {
   const sample = getCurrentSample();
   sampleText.textContent = sample.sampleText;
@@ -93,6 +134,34 @@ function answerHuman () {
       submitAnswer("human")
 }
 
+function displayFinalScore() {
+  let counter = 0;
+  let avgRoundScore;
+
+  for (let i = 0; i < currentGame.roundResults.length; i++) {  //counting score
+    counter += currentGame.roundResults[i].score;
+    const individualResult = document.createElement("p");
+    individualResult.style.whiteSpace = "pre-line" //allowing newlines
+    individualResult.textContent = `Round ${i + 1} ${currentGame.roundResults[i].score === 1 ? " — Correct!" : " — Incorrect!"}
+    Your answer:
+    ${currentGame.roundResults[i].answer}\nActual answer:${currentGame.roundResults[i].sample.knownOrigin}`;
+    roundSummary.appendChild(individualResult); //this adds it to each answer
+  }
+
+    if (currentGame.roundResults.length === 0) { //preventing division by 0
+        avgRoundScore = 0
+    } else {
+        avgRoundScore = counter / currentGame.roundResults.length
+    };
+    playAgainButton.hidden = false;
+    console.log(avgRoundScore);
+
+  let percentageCorrect = avgRoundScore * 100 //as we are using a 0-1 scale, we multiply by 100
+
+  finalScore.textContent = "You got " + percentageCorrect +"% correct!"; //giving final percentage.
+}
+
+
 
 //Starting drawing buttons
 
@@ -100,25 +169,34 @@ const difficultyButton = document.querySelector("#difficulty");
 const startButton = document.querySelector("#start-button");
 const aiButton = document.querySelector("#ai-button");
 const humanButton = document.querySelector("#human-button");
-
-//Hiding elements
-
-aiButton.hidden = true;
-humanButton.hidden = true;
+const nextRoundButton = document.querySelector("#next-round")
+const playAgainButton = document.querySelector("#play-again")
 
 //drawing other elements
 
 const sampleText = document.querySelector("#sample-text");
 const roundCounter = document.querySelector("#round-counter");
 const totalRounds = 5;
+const finalScore = document.querySelector("#final-score");
 const correctnessFeedback = document.querySelector("#correctness-feedback");
 const correctAnswer = document.querySelector("#correct-answer");
+const roundSummary = document.querySelector("#round-summary");
 
 //event listeners
 
 startButton.addEventListener("click", handleStartClick);
 aiButton.addEventListener("click", answerAI);
 humanButton.addEventListener("click", answerHuman);
+nextRoundButton.addEventListener("click", handleNextRound)
+playAgainButton.addEventListener("click", handlePlayAgain)
+
+//Hiding elements
+
+aiButton.hidden = true;
+humanButton.hidden = true;
+nextRoundButton.hidden = true;
+finalScore.hidden = true;
+playAgainButton.hidden = true;
 
 const fallbackSets = {
   easy: [
@@ -264,7 +342,7 @@ const roundResult = {
  
 };
 */
-roundResults.push(roundResult);
+//roundResults.push(roundResult);
 
 function generateSampleSet() {
 const selectedSamples = []; //this will be our chosen set
@@ -367,25 +445,3 @@ function evaluateAnswer(sample, playerAnswer) {
         return score;
 }
 
-/*
-let counter = 0;
-let avgRoundScore;
-
-for (let i = 0; i < roundResults.length; i++) {  //counting score
-    counter += roundResults[i].score;
-}
-
-    if (roundResults.length === 0) { //preventing division by 0
-        avgRoundScore = 0
-    } else {
-        avgRoundScore = counter / roundResults.length
-    };
-
-    console.log(avgRoundScore);
-
-let percentageCorrect = avgRoundScore * 100 //as we are using a 0-1 scale, we multiply by 100
-
-console.log("You got " + percentageCorrect +"% correct!"); //giving final percentage.
-
-console.log (currentSample);
-*/

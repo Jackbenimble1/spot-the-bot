@@ -75,6 +75,14 @@ body::after {
     z-index: -1;
 }
 
+.site-header,
+.hero {
+    background:
+        linear-gradient(var(--dark-violet), var(--dark-violet)) padding-box,
+        linear-gradient(135deg, var(--neon-cyan), var(--deep-violet) 45%, var(--neon-magenta)) border-box;
+    border: 1px solid transparent;
+}
+
 img {
     max-width: 100%;
     display: block;
@@ -100,12 +108,9 @@ button {
     align-items: center;
     justify-content: space-between;
     gap: 20px;
-    background: var(--dark-violet);
-    border: var(--neon-cyan) solid 1px;
     corner-shape: bevel; /*angled corners*/
     border-bottom-right-radius: 24px; /*angled corners*/
     border-top-left-radius: 24px; /*angled corners*/
-    box-shadow: inset 0 0 5px var(--neon-cyan), 0 0 15px var(--neon-cyan);
     padding: 18px 24px;
     margin-bottom: 32px;
 }
@@ -230,17 +235,10 @@ button {
     grid-template-columns: 1.3fr 0.9fr;
     gap: 32px;
     align-items: center;
-    background: 
-        linear-gradient(var(--dark-violet), var(--dark-violet)) padding-box,
-        linear-gradient(135deg, var(--neon-cyan), var(--deep-violet), var(--neon-magenta)) border-box;
     corner-shape: bevel; /*angled corners*/
-    border: transparent solid 1px;
     border-bottom-right-radius: 36px; /*angled corners*/
     border-top-left-radius: 36px; /*angled corners*/
     padding: 40px;
-    box-shadow:
-        -5px -5px 25px var(--neon-cyan),
-        5px 5px 25px var(--neon-magenta);
 }
 
 .eyebrow {

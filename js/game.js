@@ -93,6 +93,10 @@ function getSelectedDifficulty () {
 }
 
 function handleStartClick() { //what happens when you press the start game button
+	if (samples.length < 5) {
+    alert("Samples have not loaded.");
+    return;
+}
 	const selectedDifficulty = getSelectedDifficulty ();
 	startGame(selectedDifficulty);
   displayCurrentSample();

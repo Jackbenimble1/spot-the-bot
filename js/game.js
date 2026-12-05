@@ -185,6 +185,7 @@ const finalScore = document.querySelector("#final-score");
 const correctnessFeedback = document.querySelector("#correctness-feedback");
 const correctAnswer = document.querySelector("#correct-answer");
 const roundSummary = document.querySelector("#round-summary");
+const gameInterface = document.querySelector("#game-interface");
 
 //event listeners
 
@@ -201,6 +202,7 @@ humanButton.hidden = true;
 nextRoundButton.hidden = true;
 finalScore.hidden = true;
 playAgainButton.hidden = true;
+gameInterface.hidden=true;
 
 const fallbackSets = {
   easy: [

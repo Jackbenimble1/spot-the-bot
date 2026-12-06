@@ -773,10 +773,11 @@ input[type=submit]:hover {
     corner-shape: bevel; /*angled corners*/
     border-bottom-right-radius: 6px; /*angled corners*/
     border-top-left-radius: 6px; /*angled corners*/
+    width: 100%;
 }
 
 .custom-select:hover {
-    box-shadow: 5px 5px 3px var(--box-shadow);
+    box-shadow: 0 0 8px var(--neon-cyan);
     transition: box-shadow 0.2s ease, transform 0.2s ease;
 }
 

@@ -25,6 +25,8 @@
     --label-text: #A19BB5;
     --deep-violet:#4A235D;
     --status-text:#B9A9D0;
+    --feedback-correct:#39FF88;
+    --feedback-incorrect: #FF4567;
 }
 
 * {
@@ -76,6 +78,16 @@ body::after {
     opacity: 0.32;
     pointer-events: none;
     z-index: -1;
+}
+
+.correct {
+    color: var(--feedback-correct);
+    text-shadow: 0 0 10px;
+}
+
+.incorrect {
+    color: var(--feedback-incorrect);
+    text-shadow: 0 0 10px;
 }
 
 .site-header,
@@ -298,6 +310,108 @@ button {
 
 .button:hover {
     transform: translateY(-1px);
+}
+
+.game-answers {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 20px;
+
+}
+
+#round-counter {
+    font-family: monospace;
+    font-size: 17px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-align: center;
+    line-height: 1.5;
+    color: var(--status-text);
+}
+
+#sample-text {
+    font-family: Arial, sans-serif;
+    font-size: 17px;
+    color: var(--primary-text);
+    line-height: 1.8;
+    background-color: rgba(85, 42, 105, 0.15);
+    border: 1px solid rgba(222, 177, 255, 0.2;)
+    padding: 20px;
+    white-space: pre-line;
+}
+
+#correctness-feedback {
+    font-family: monospace;
+    font-size: 22px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    text-align: center;
+    color: var(--heading-text);
+    margin: 20px 0 0;
+
+}
+
+#correct-answer {
+    font-family: monospace;
+    font-size: 18px;
+    letter-spacing: 1px;
+    text-align: center;
+    color: var(--primary-text);
+    margin: 8px 0 20px;
+
+}
+
+#human-button {
+    background: transparent;
+    font-family: monospace;
+    font-size: 17px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--neon-cyan);
+    corner-shape: bevel; /*angled corners*/
+    border:1px solid var(--neon-cyan);
+    border-bottom-right-radius: 12px; /*angled corners*/
+    border-top-left-radius: 12px; /*angled corners*/
+    box-shadow: 0 0 8px var(--neon-cyan);
+    padding: 18px 12px;
+    cursor: pointer;
+    font-weight: bold;
+    
+}
+
+#human-button:hover {
+    background: var(--neon-cyan);
+    color: var(--midnight-black);
+    box-shadow: var(--neon-cyan) 0 0 10px, var(--neon-cyan) 0 0 30px;
+
+}
+
+#ai-button {
+    background: transparent;
+    font-family: monospace;
+    font-size: 17px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--neon-magenta);
+    corner-shape: bevel; /*angled corners*/
+    border:1px solid var(--neon-magenta);
+    border-bottom-left-radius: 12px; /*angled corners*/
+    border-top-right-radius: 12px; /*angled corners*/
+    box-shadow: 0 0 8px var(--neon-magenta);
+    padding: 18px 12px;
+    cursor: pointer;
+    font-weight: bold;
+
+}
+
+#ai-button:hover {
+    background: var(--neon-magenta);
+    color: var(--midnight-black);
+    box-shadow: var(--neon-magenta) 0 0 10px, var(--neon-magenta) 0 0 30px;
+
 }
 
 .button.primary {

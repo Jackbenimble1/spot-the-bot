@@ -236,6 +236,10 @@ button {
     color: var(--page-bg-bottom);
 }
 
+h1 {
+    color: var(--page-bg-bottom);
+}
+
 .intro-text {
     margin: 18px 0 0;
     max-width: 560px;
@@ -337,7 +341,7 @@ button {
     border-top-left-radius: 24px; /*angled corners*/
     box-shadow: 5px 5px 3px var(--box-shadow2);
     padding: 22px;
-    min-height: 180px;
+    min-height: 220px;
 }
 
 .bio-panel img {

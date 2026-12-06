@@ -678,23 +678,27 @@ button {
 }
 
 .info-card {
-    background: var(--surface);
+    background: var(--dark-violet);
     corner-shape: bevel; /*angled corners*/
     border-bottom-right-radius: 32px; /*angled corners*/
     border-top-left-radius: 32px; /*angled corners*/
-    box-shadow: 5px 5px 3px var(--box-shadow2);
+    border: 1px solid var(--deep-violet);
     padding: 24px 22px;
 }
 
 .info-card h3 {
     margin: 0 0 12px;
-    color: var(--text);
-    font-size: 1.2rem;
+    font-weight: bold;
+    color: var(--heading-text);
+    font-size: 20px;
+    font-family: monospace;
 }
 
 .info-card p {
     margin: 0;
-    color: var(--primary-dark);
+    font-size: 16px;
+    font-family: Arial, sans-serif;
+    color: var(--primary-text);
     line-height: 1.7;
 }
 
@@ -800,11 +804,11 @@ input[type=submit]:hover {
   width: 0;
   height: 0;
   border: 6px solid transparent;
-  border-color: var(--page-bg) transparent transparent transparent;
+  border-color: var(--neon-cyan) transparent transparent transparent;
 }
 /* Point the arrow upwards when the select box is open (active): */
 .select-selected.select-arrow-active:after {
-  border-color: transparent transparent var(--page-bg) transparent;
+  border-color: transparent transparent var(--neon-cyan) transparent;
   top: 7px;
 }
 /* style the items (options), including the selected item: */

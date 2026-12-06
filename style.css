@@ -90,6 +90,7 @@ body::after {
     text-shadow: 0 0 10px;
 }
 
+
 .site-header,
 .hero {
     background:
@@ -364,6 +365,34 @@ button {
 
 }
 
+#start-button,
+#next-round,
+#play-again {
+    background: transparent;
+    color: var(--neon-cyan);
+    border: 1px solid var(--neon-cyan);
+    font-family: monospace;
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    border-bottom-right-radius: 12px; /*angled corners*/
+    border-top-left-radius: 12px; /*angled corners*/
+    padding: 14px 20px;
+    width: 100%;
+    box-shadow: 0 0 8px var(--neon-cyan);
+    cursor: pointer;
+    
+}
+
+#start-button:hover,
+#next-round:hover,
+#play-again:hover {
+    background: var(--neon-cyan);
+    color: var(--midnight-black);
+    box-shadow: var(--neon-cyan) 0 0 10px, var(--neon-cyan) 0 0 30px;
+}
+
 #human-button {
     background: transparent;
     font-family: monospace;
@@ -380,6 +409,32 @@ button {
     cursor: pointer;
     font-weight: bold;
     
+}
+
+#difficulty[hidden] {
+    display:none;
+}
+
+#difficulty {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+    input[type="radio"] {
+    accent-color: var(--neon-cyan);
+}
+}
+
+#difficulty label {
+    font-family: monospace;
+    font-size: 14px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--secondary-text);
+    cursor: pointer;
 }
 
 #human-button:hover {

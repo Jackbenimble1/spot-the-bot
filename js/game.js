@@ -440,14 +440,17 @@ function evaluateAnswer(sample, playerAnswer) {
     let score;
 
     if (isCorrect) {
+        correctnessFeedback.classList.remove("incorrect");
         correctnessFeedback.textContent = "Correct!";
         correctAnswer.textContent = "This was " + [sample.knownOrigin]
         score = 1; //assigning a score of 1 or 0 to correct/incorrect answers
-
+        correctnessFeedback.classList.add("correct");
     } else {
+        correctnessFeedback.classList.remove("correct")
         correctnessFeedback.textContent = "Incorrect!";
         correctAnswer.textContent = "This was " + [sample.knownOrigin];
         score = 0;
+        correctnessFeedback.classList.add("incorrect");
     }
 
     if (sample.knownOrigin === "human") {

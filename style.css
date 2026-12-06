@@ -80,12 +80,12 @@ body::after {
     z-index: -1;
 }
 
-.correct {
+#correctness-feedback.correct {
     color: var(--feedback-correct);
     text-shadow: 0 0 10px;
 }
 
-.incorrect {
+#correctness-feedback.incorrect {
     color: var(--feedback-incorrect);
     text-shadow: 0 0 10px;
 }

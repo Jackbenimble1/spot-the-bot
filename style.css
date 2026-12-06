@@ -766,6 +766,7 @@ h1 {
 #content-p {
     background: var(--dark-plum);
     color: var(--primary-text);
+    border: 1px solid var(--deep-violet);
     padding: 20px;
     corner-shape: bevel; /*angled corners*/
     border-bottom-right-radius: 24px; /*angled corners*/

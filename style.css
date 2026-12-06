@@ -150,6 +150,7 @@ button {
 
 .main-nav {
     display: flex;
+    align-items: center;
     flex-wrap: wrap;
     gap: 12px;
 }
@@ -158,6 +159,7 @@ button {
     font-family: monospace;
     font-size: 14px;
     letter-spacing: 2px;
+    display: inline-flex;
     background-color: transparent;
     padding: 10px 16px;
     corner-shape: bevel; /*angled corners*/

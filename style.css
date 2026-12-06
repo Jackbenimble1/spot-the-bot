@@ -27,6 +27,7 @@
     --status-text:#B9A9D0;
     --feedback-correct:#39FF88;
     --feedback-incorrect: #FF4567;
+    --footer-text: #80738F;
 }
 
 * {
@@ -92,6 +93,10 @@ body::after {
 
 
 .site-header,
+.bio,
+.about,
+.resources,
+.contact,
 .hero {
     background:
         linear-gradient(var(--dark-violet), var(--dark-violet)) padding-box,
@@ -385,6 +390,15 @@ button {
     
 }
 
+#sample-text:empty,
+#round-counter:empty,
+#correctness-feedback:empty,
+#correct-answer:empty,
+#round-summary:empty {
+    display:none;
+
+}
+
 #start-button:hover,
 #next-round:hover,
 #play-again:hover {
@@ -435,6 +449,28 @@ button {
     letter-spacing: 1px;
     color: var(--secondary-text);
     cursor: pointer;
+}
+
+#final-score {
+    font-family: monospace;
+    font-size: 28px;
+    font-weight: bold;
+    text-align: center;
+    color: var(--neon-cyan);
+    text-shadow: 0 0 10px var(--neon-cyan);
+    letter-spacing: 2px;
+}
+
+#round-summary p {
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    background: var(--dark-violet);
+    color: var(--primary-text);
+    border: 1px solid var(--deep-violet);
+    padding: 12px;
+    margin: 10px 0;
+    line-height: 1.6;
+
 }
 
 #human-button:hover {
@@ -521,23 +557,21 @@ button {
 .about,
 .resources,
 .contact {
-    background: var(--surface);
     corner-shape: bevel; /*angled corners*/
     border-bottom-right-radius: 36px; /*angled corners*/
     border-top-left-radius: 36px; /*angled corners*/
-    box-shadow: 5px 5px 3px var(--box-shadow);
     padding: 40px;
 }
 
 .bio-panel {
-    background: linear-gradient(180deg, var(--page-bg-bottom) 0%, var(--page-bg) 100%);
-    color: var(--surface);
+    color: var(--primary-text);
     corner-shape: bevel; /*angled corners*/
     border-bottom-right-radius: 24px; /*angled corners*/
     border-top-left-radius: 24px; /*angled corners*/
-    box-shadow: 5px 5px 3px var(--box-shadow2);
     padding: 22px;
     min-height: 180px;
+    background: var(--dark-plum);
+    border: 1px solid var(--deep-violet);
 }
 
 .bio-panel img {
@@ -666,59 +700,76 @@ button {
 
 /* Contact Page */
 #content-p {
-    background: linear-gradient(180deg, var(--page-bg-bottom) 0%, var(--page-bg) 100%);
-    color: var(--surface);
+    background: var(--dark-plum);
+    color: var(--primary-text);
     padding: 20px;
     corner-shape: bevel; /*angled corners*/
     border-bottom-right-radius: 24px; /*angled corners*/
     border-top-left-radius: 24px; /*angled corners*/
     max-width: 90%;
     margin-inline: auto;
-    box-shadow: 5px 5px 3px var(--box-shadow2);
+}
+
+form label {
+    font-family: monospace;
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--label-text);
 }
 
 /* Contact Form */
 form {
   padding-left: 40px;
+  max-width: 700px;
+  margin-inline: auto;
 }
 input[type=text], input[type=email], textarea {
-  padding: 10px;
-  background-color:var(--surface);
-  font-family: Verdana, Arial, sans-serif;
-  color:var(--page-bg);
-  border: 0px;
+  padding: 12px 16px;
+  background-color:var(--dark-plum);
+  font-family: Arial, sans-serif;
+  color:var(--primary-text);
+  border: 1px solid var(--deep-violet);
   corner-shape: bevel; /*angled corners*/
   border-bottom-right-radius: 6px; /*angled corners*/
   border-top-left-radius: 6px; /*angled corners*/
+  width: 100%;
   outline: none;
+   font-size: 16px;
 }
 input[type=text]:focus, input[type=email]:focus, textarea:focus {
-  box-shadow: 5px 5px 3px var(--box-shadow);
-  transition: box-shadow 0.2s ease, transform 0.2s ease;
+  box-shadow: 0 0 8px var(--neon-cyan);
+  border-color: var(--neon-cyan)
+
 }
 input[type=submit] {
-  background-color:var(--surface);
-  border: 0px;
-  color: var(--page-bg);
-  font-family: Verdana, Arial, sans-serif;
-  font-size: 16px;
+  background-color: transparent;
+  border: 1px solid var(--neon-cyan);
+  color: var(--neon-cyan);
+  font-family: monospace;
+  font-size: 14px;
   font-weight: bold;
-  padding: 5px 8px 5px 8px;
+  padding: 12px 20px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
   corner-shape: bevel; /*angled corners*/
   border-bottom-right-radius: 8px; /*angled corners*/
   border-top-left-radius: 8px; /*angled corners*/
   cursor: pointer;
+  box-shadow: 0 0 8px var(--neon-cyan);
 }
 
 input[type=submit]:hover {
-    box-shadow: 5px 5px 3px var(--box-shadow);
-    transition: box-shadow 0.2s ease, transform 0.2s ease;
+    box-shadow: 0 0 10px var(--neon-cyan), 0 0 30px var(--neon-cyan);
+    background-color: var(--neon-cyan);
+    color: var(--midnight-black);
 }
 
 .custom-select {
     position: relative; /* The container must be positioned relative: */
     font-family: Verdana, Arial, sans-serif;
-    border: 0px;
+    border: 1px solid var(--deep-violet);
     corner-shape: bevel; /*angled corners*/
     border-bottom-right-radius: 6px; /*angled corners*/
     border-top-left-radius: 6px; /*angled corners*/
@@ -733,8 +784,8 @@ input[type=submit]:hover {
   display: none; /*hide original SELECT element: */
 }
 .select-selected {
-    background-color: var(--surface);
-    border: 0px;
+    background-color: var(--dark-plum);
+    border: 1px solid var(--deep-violet);
     corner-shape: bevel; /*angled corners*/
     border-bottom-right-radius: 6px; /*angled corners*/
     border-top-left-radius: 6px; /*angled corners*/
@@ -757,8 +808,10 @@ input[type=submit]:hover {
 }
 /* style the items (options), including the selected item: */
 .select-items div,.select-selected {
-  color: var(--page-bg);
-  padding: 8px 16px;
+  color: var(--primary-text);
+  padding: 12px 16px;
+  font-family: Arial, sans-serif;
+  font-size: 16px;
   border: 1px solid transparent;
   border-color: transparent;
   corner-shape: bevel; /*angled corners*/
@@ -769,7 +822,8 @@ input[type=submit]:hover {
 /* Style items (options): */
 .select-items {
   position: absolute;
-  background-color:var(--surface);
+  background-color:var(--dark-plum);
+  border: 1px solid var(--deep-violet);
   top: 100%;
   left: 0;
   right: 0;
@@ -780,15 +834,29 @@ input[type=submit]:hover {
   display: none;
 }
 .select-items div:hover {
-  background-color: var(--muted);
-  color: var(--page-bg);
+  background-color: var(--neon-cyan);
+  color: var(--midnight-black);
+}
+
+#contact-title{
+    text-align: center;
+    background-color: transparent;
+    color: var(--neon-cyan);
+    font-family: monospace;
+    font-size: 25px;
+    font-weight: bold;
+    padding: 12px 20px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
 }
 
 .site-footer {
     margin-top: auto;
+    font-family: monospace;
     text-align: center;
-    color: var(--surface);
-    font-weight: 600;
+    color: var(--footer-text);
+    font-size: 15px;
+    letter-spacing: 4px;
 }
 
 @media (max-width: 800px) {

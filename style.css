@@ -914,4 +914,28 @@ input[type=submit]:hover {
     .answer-box {
         grid-template-columns: 1fr;
     }
+
+    .game-answers {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-panel {
+        padding: 16px;
+    }
+
+    .contact {
+        padding: 20px;
+    }
+
+    #content-p {
+        max-width: 100%;
+    }
+
+    .cta-group {
+        flex-direction: column;
+    }
+
+    .cta-group .button {
+        width: 100%;
+    }
 }

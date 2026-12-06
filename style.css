@@ -300,10 +300,11 @@ button {
 }
 
 .feature-list li {
-    background: #edf3ff;
+    background: var(--dark-plum);
     color: var(--primary-dark);
     border: 1px solid var(--border);
     border-radius: 999px;
+    font-family: monospace;
     padding: 8px 12px;
     font-size: 0.9rem;
     font-weight: 600;
@@ -372,7 +373,7 @@ button {
     width: 10px;
     height: 10px;
     border-radius: 50%;
-    background: var(--box-shadow);
+    background: var(--neon-cyan);
     box-shadow: 0 0 0 4px rgba(37, 194, 106, 0.15);
 }
 

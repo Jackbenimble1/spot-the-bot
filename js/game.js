@@ -165,7 +165,12 @@ function displayFinalScore() {
   finalScore.textContent = "You got " + percentageCorrect +"% correct!"; //giving final percentage.
 }
 
+function handlePlayNow() {
+  gameInterface.hidden = false;
+  previewInterface.hidden = true;
+  return;
 
+}
 
 //Starting drawing buttons
 
@@ -173,8 +178,10 @@ const difficultyButton = document.querySelector("#difficulty");
 const startButton = document.querySelector("#start-button");
 const aiButton = document.querySelector("#ai-button");
 const humanButton = document.querySelector("#human-button");
-const nextRoundButton = document.querySelector("#next-round")
-const playAgainButton = document.querySelector("#play-again")
+const nextRoundButton = document.querySelector("#next-round");
+const playAgainButton = document.querySelector("#play-again");
+const playNowButton = document.querySelector("#play-now-button");
+const previewInterface = document.querySelector("#preview-interface")
 
 //drawing other elements
 
@@ -185,14 +192,16 @@ const finalScore = document.querySelector("#final-score");
 const correctnessFeedback = document.querySelector("#correctness-feedback");
 const correctAnswer = document.querySelector("#correct-answer");
 const roundSummary = document.querySelector("#round-summary");
+const gameInterface = document.querySelector("#game-interface");
 
 //event listeners
 
 startButton.addEventListener("click", handleStartClick);
 aiButton.addEventListener("click", answerAI);
 humanButton.addEventListener("click", answerHuman);
-nextRoundButton.addEventListener("click", handleNextRound)
-playAgainButton.addEventListener("click", handlePlayAgain)
+nextRoundButton.addEventListener("click", handleNextRound);
+playAgainButton.addEventListener("click", handlePlayAgain);
+playNowButton.addEventListener("click", handlePlayNow);
 
 //Hiding elements
 
@@ -201,6 +210,7 @@ humanButton.hidden = true;
 nextRoundButton.hidden = true;
 finalScore.hidden = true;
 playAgainButton.hidden = true;
+gameInterface.hidden=true;
 
 const fallbackSets = {
   easy: [
@@ -430,14 +440,17 @@ function evaluateAnswer(sample, playerAnswer) {
     let score;
 
     if (isCorrect) {
+        correctnessFeedback.classList.remove("incorrect");
         correctnessFeedback.textContent = "Correct!";
         correctAnswer.textContent = "This was " + [sample.knownOrigin]
         score = 1; //assigning a score of 1 or 0 to correct/incorrect answers
-
+        correctnessFeedback.classList.add("correct");
     } else {
+        correctnessFeedback.classList.remove("correct")
         correctnessFeedback.textContent = "Incorrect!";
         correctAnswer.textContent = "This was " + [sample.knownOrigin];
         score = 0;
+        correctnessFeedback.classList.add("incorrect");
     }
 
     if (sample.knownOrigin === "human") {

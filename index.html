@@ -8,7 +8,6 @@
     <link rel="stylesheet" href="style.css">
 	<script src="js/game.js" defer></script> <!--making sure the script loads after the html-->
 </head>
-</head>
 <body class="home-page">
     <div class="page-shell">
         <header class="site-header">
@@ -43,51 +42,26 @@
                         Test your instincts in a fast, fun challenge where you decide whether a response was written by a person or by AI.
                     </p>
                     <div class="cta-group">
-                        <a href="#game-preview" class="button primary">Play now</a>
-                        <a href="resources.html" class="button secondary">Learn more</a>
+                        <button type="button" class="button primary" id="play-now-button">Play now</button>
+                        <a href="about.html" class="button secondary">Learn more</a>
                     </div>
-                    <ul class="feature-list" aria-label="Game features">
-                        <li>Quick rounds</li>
-                        <li>Instant feedback</li>
-                        <li>Build your score</li>
-                    </ul>
                 </div>
 
                 <div class="hero-panel" aria-label="Game preview">
+                <div id="preview-interface">
                     <div class="panel-header">
                         <span class="status-dot"></span>
-                        <span>Round 01</span>
+                        <span>Round 1 of 5</span>
                     </div>
-                    <h2>Which response looks human?</h2>
+                    <h2>Human-written or AI-generated?</h2>
+                    <div class="preview-sample"><p>The rain had stopped by morning, leaving the streets empty and the windows covered in droplets.</p></div>
                     <div class="answer-box">
-                        <button type="button" class="answer-option-a">Option A</button>
-                        <button type="button" class="answer-option-b">Option B</button>
-                    </div>
-                    <div class="score-row">
-                        <span>Score</span>
-                        <strong>0</strong>
+                        <button type="button" class="answer-option-a">AI</button>
+                        <button type="button" class="answer-option-b">Human</button>
                     </div>
                 </div>
-            </section>
-
-            <section id="game-preview" class="info-grid" aria-label="How the game works">
-                <article class="info-card">
-                    <h3>1. Read the prompt</h3>
-                    <p>Start with a scenario or question designed to test your judgment.</p>
-                </article>
-
-                <article class="info-card">
-                    <h3>2. Choose the answer</h3>
-                    <p>Decide which option feels most natural, useful, and authentically human.</p>
-                </article>
-
-                <article class="info-card">
-                    <h3>3. Track your score</h3>
-                    <p>Earn points for correct guesses and keep improving with each round.</p>
-                </article>
-            </section>
-        </main>
-            <!--begin game HTML-->
+                <div id="game-interface">
+                                    <!--begin game HTML-->
 			<div id="difficulty">
 			<label>
 			<input type="radio" name="difficulty" value="easy">
@@ -104,18 +78,25 @@
 		</div> 
             <h3 id="round-counter"></h3>
 			<p id="sample-text"></p> <!--This is where the selected sample will appear-->
-		<div>
+		    <div>
 			<button  id="start-button">Start Game</button>
-			<button  id="ai-button">This is AI-generated</button>
-			<button  id="human-button">This is human-written</button>
+            <div class="game-answers">
+			<button  id="ai-button">AI</button>
+			<button  id="human-button">Human</button>
+            </div>
 			<p id="final-score"></p> <!--results page at the end-->
 			<div id="round-summary"></div>
 			<p id="correctness-feedback"></p> <!--correct/incorrect-->
 			<p id="correct-answer"></p> <!--human/ai-->
 			<button id="next-round">Next Round</button>
 			<button id="play-again">Play Again</button>
-		</div>
+		    </div>
             <!--end game HTML-->
+                </div>
+                </div>
+            </section>
+
+        </main>
         <footer class="site-footer">
             <p>Spot the Bot</p>
             <p>&#0169; 2026</p>

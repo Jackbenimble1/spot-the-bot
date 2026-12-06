@@ -97,7 +97,8 @@ button {
     align-items: center;
     justify-content: space-between;
     gap: 20px;
-    background: var(--surface);
+    background: var(--dark-violet);
+    border: 1px solid rgba(222, 177, 255, 0.2);
     corner-shape: bevel; /*angled corners*/
     border-bottom-right-radius: 24px; /*angled corners*/
     border-top-left-radius: 24px; /*angled corners*/
@@ -212,7 +213,8 @@ button {
     grid-template-columns: 1.3fr 0.9fr;
     gap: 32px;
     align-items: center;
-    background: var(--surface);
+    background: var(--dark-violet);
+    border: 1px solid rgba(222, 177, 255, 0.2);
     corner-shape: bevel; /*angled corners*/
     border-bottom-right-radius: 36px; /*angled corners*/
     border-top-left-radius: 36px; /*angled corners*/
@@ -321,7 +323,9 @@ button {
 .about,
 .resources,
 .contact {
-    background: var(--surface);
+    background: var(--dark-violet);
+    color: var(--primary-text);
+    border: 1px solid rgba(222, 177, 255, 0.2);
     corner-shape: bevel; /*angled corners*/
     border-bottom-right-radius: 36px; /*angled corners*/
     border-top-left-radius: 36px; /*angled corners*/

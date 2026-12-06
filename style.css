@@ -337,7 +337,7 @@ button {
     color: var(--primary-text);
     line-height: 1.8;
     background-color: rgba(85, 42, 105, 0.15);
-    border: 1px solid rgba(222, 177, 255, 0.2;)
+    border: 1px solid rgba(222, 177, 255, 0.2);
     padding: 20px;
     white-space: pre-line;
 }

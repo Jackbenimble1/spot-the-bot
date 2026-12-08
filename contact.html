@@ -152,30 +152,34 @@ function validateSubmission() {
 	n=1;
     } else {
 	document.getElementById("name").style.borderColor = "";
+  document.getElementById("name").style.boxShadow = "";
     }	
     var email=document.getElementById("email").value;
     if (email=="") {
 	document.getElementById("email").style.borderColor = "red";
-  document.getElementById("name").style.boxShadow = "0 0 8px red";
+  document.getElementById("email").style.boxShadow = "0 0 8px red";
 	n=1;
     } else {
 	document.getElementById("email").style.borderColor = "";
+  document.getElementById("email").style.boxShadow = "";
     }	
     var subject=document.getElementById("subject").value;
     if (subject=="") {
 	document.getElementById("subject").style.borderColor = "red";
-  document.getElementById("name").style.boxShadow = "0 0 8px red";
+  document.getElementById("subject").style.boxShadow = "0 0 8px red";
 	n=1;
     } else {
 	document.getElementById("subject").style.borderColor = "";
+  document.getElementById("subject").style.boxShadow = "";
     }	
     var message=document.getElementById("message").value;
     if (message=="") {
 	document.getElementById("message").style.borderColor = "red";
-  document.getElementById("name").style.boxShadow = "0 0 8px red";
+  document.getElementById("message").style.boxShadow = "0 0 8px red";
 	n=1;
     } else {
 	document.getElementById("message").style.borderColor = "";
+  document.getElementById("message").style.boxShadow = "";
     }	
 
     if (n==0) {

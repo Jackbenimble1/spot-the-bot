@@ -203,10 +203,14 @@ button {
     margin-top: 16px;
 }
 
-.resource-card:hover,
-.resource-card:focus {
+.resource-card:hover {
     border-color: var(--neon-cyan);
     box-shadow: 0 0 8px var(--neon-cyan);
+}
+
+.resource-card:focus {
+    border-color: var(--neon-cyan);
+    box-shadow: 0 0 16px var(--neon-cyan);
 }
 
 .nav-link.active {
@@ -666,7 +670,7 @@ h1 {
     border-bottom-right-radius: 24px; /*angled corners*/
     border-top-left-radius: 24px; /*angled corners*/
     padding: 22px;
-    min-height: 180px;
+    min-height: 200px;
     background: var(--dark-plum);
     border: 1px solid var(--deep-violet);
 }
@@ -744,7 +748,26 @@ h1 {
     padding: 24px 22px;
 }
 
-.info-card h3 {
+.info-card1 {
+    background: var(--dark-violet);
+    corner-shape: bevel; /*angled corners*/
+    border-bottom-right-radius: 32px; /*angled corners*/
+    border-top-left-radius: 32px; /*angled corners*/
+    border: 1px solid var(--deep-violet);
+    padding: 24px 22px;
+}
+
+.info-card2 {
+    background: var(--dark-violet);
+    corner-shape: bevel; /*angled corners*/
+    border-top-right-radius: 32px; /*angled corners*/
+    border-bottom-left-radius: 32px; /*angled corners*/
+    border: 1px solid var(--deep-violet);
+    padding: 24px 22px;
+}
+
+.info-card1 h2,
+.info-card2 h2 {
     margin: 0 0 12px;
     font-weight: bold;
     color: var(--heading-text);
@@ -752,7 +775,8 @@ h1 {
     font-family: monospace;
 }
 
-.info-card p {
+.info-card1 p,
+.info-card2 p {
     margin: 0;
     font-size: 16px;
     font-family: Arial, sans-serif;

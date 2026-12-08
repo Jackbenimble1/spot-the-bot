@@ -433,6 +433,9 @@ h1 {
     line-height: 1.8;
     background-color: rgba(85, 42, 105, 0.15);
     border: 1px solid rgba(222, 177, 255, 0.2);
+    corner-shape: bevel; /*angled corners*/
+    border-top-left-radius: 12px; /*angled corners*/
+    border-bottom-right-radius: 12px; /*angled corners*/
     padding: 20px;
     white-space: pre-line;
 }
@@ -564,7 +567,9 @@ h1 {
     padding: 12px;
     margin: 10px 0;
     line-height: 1.6;
-
+    corner-shape: bevel; /*angled corners*/
+    border-top-left-radius: 12px; /*angled corners*/
+    border-bottom-right-radius: 12px; /*angled corners*/
 }
 
 #human-button:hover,
@@ -791,6 +796,9 @@ h1 {
     line-height: 1.8;
     background: rgba(85, 42, 105, 0.15);
     border: 1px solid rgba(222, 177, 255, 0.2);
+    corner-shape: bevel; /*angled corners*/
+    border-top-left-radius: 12px; /*angled corners*/
+    border-bottom-right-radius: 12px; /*angled corners*/
     padding: 20px;
     white-space: pre-line;
     margin-bottom: 20px;

@@ -13,7 +13,7 @@
             <div class="brand" aria-label="Spot the Bot contact">Spot the Bot</div>
             <nav class="main-nav" aria-label="Main navigation">
                 <a href="index.html" class="nav-link">Play</a>
-              	 <a href="resources1.html" class="nav-link">Resources</a>
+              	 <a href="resources.html" class="nav-link">Resources</a>
                 <div class="dropdown">
                 <a href="#" class="nav-link dropbtn">About &#9660;</a>
                     <div class="dropdown-content">
@@ -29,7 +29,7 @@
             <section class="contact" aria-labelledby="contact-title">
                 <h1 id="contact-title">Contact Us</h1>
                 <div id="content-p">
-				<p><form>
+				<p><form name="contactform" onSubmit="return validateSubmission()">
 					<label for="name"><b>Name:</b></label><br>
 					<input type="text" id="name" name="name"><br><br>
 					<label for="email"><b>Email:</b></label><br>
@@ -37,7 +37,7 @@
 					<label for="reason"><b>Reason:</b></label>
 					<div class="custom-select" style="width:200px;">
 					<select id="reason" name="reason">
-						<option value="">Select One</option>
+            <option value="General">General</option>
 						<option value="General">General</option>
 						<option value="Question">Question</option>
 						<option value="Suggestion">Suggestion</option>
@@ -140,6 +140,52 @@ function closeAllSelect(elmnt) {
 /*if the user clicks anywhere outside the select box,
 then close all select boxes:*/
 document.addEventListener("click", closeAllSelect);
+</script>
+
+<script>
+function validateSubmission() {
+    var n=0;
+    var name=document.getElementById("name").value;
+    if (name=="") {
+	document.getElementById("name").style.borderColor = "red";
+  document.getElementById("name").style.boxShadow = "0 0 8px red";
+	n=1;
+    } else {
+	document.getElementById("name").style.borderColor = "";
+    }	
+    var email=document.getElementById("email").value;
+    if (email=="") {
+	document.getElementById("email").style.borderColor = "red";
+  document.getElementById("name").style.boxShadow = "0 0 8px red";
+	n=1;
+    } else {
+	document.getElementById("email").style.borderColor = "";
+    }	
+    var subject=document.getElementById("subject").value;
+    if (subject=="") {
+	document.getElementById("subject").style.borderColor = "red";
+  document.getElementById("name").style.boxShadow = "0 0 8px red";
+	n=1;
+    } else {
+	document.getElementById("subject").style.borderColor = "";
+    }	
+    var message=document.getElementById("message").value;
+    if (message=="") {
+	document.getElementById("message").style.borderColor = "red";
+  document.getElementById("name").style.boxShadow = "0 0 8px red";
+	n=1;
+    } else {
+	document.getElementById("message").style.borderColor = "";
+    }	
+
+    if (n==0) {
+	alert("Your message has been sent.");
+	return true;
+    } else {
+	return false;
+    }
+}
+
 </script>
 </body>
 </html>

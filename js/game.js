@@ -147,8 +147,7 @@ function displayFinalScore() {
     const individualResult = document.createElement("p");
     individualResult.style.whiteSpace = "pre-line" //allowing newlines
     individualResult.textContent = `Round ${i + 1} ${currentGame.roundResults[i].score === 1 ? " — Correct!" : " — Incorrect!"}
-    Your answer:
-    ${currentGame.roundResults[i].answer}\nActual answer:${currentGame.roundResults[i].sample.knownOrigin}`;
+    Your answer: ${currentGame.roundResults[i].answer.toLowerCase() === "ai" ? "AI" : "Human"}\nActual answer: ${currentGame.roundResults[i].sample.knownOrigin.toLowerCase() === "ai" ? "AI" : "Human"}`;
     roundSummary.appendChild(individualResult); //this adds it to each answer
   }
 
@@ -442,13 +441,13 @@ function evaluateAnswer(sample, playerAnswer) {
     if (isCorrect) {
         correctnessFeedback.classList.remove("incorrect");
         correctnessFeedback.textContent = "Correct!";
-        correctAnswer.textContent = "This was " + [sample.knownOrigin]
+        correctAnswer.textContent = "This was " + [sample.knownOrigin.toLowerCase() === "ai" ? "AI" : "human"]
         score = 1; //assigning a score of 1 or 0 to correct/incorrect answers
         correctnessFeedback.classList.add("correct");
     } else {
         correctnessFeedback.classList.remove("correct")
         correctnessFeedback.textContent = "Incorrect!";
-        correctAnswer.textContent = "This was " + [sample.knownOrigin];
+        correctAnswer.textContent = "This was " + [sample.knownOrigin.toLowerCase() === "ai" ? "AI" : "human"];
         score = 0;
         correctnessFeedback.classList.add("incorrect");
     }

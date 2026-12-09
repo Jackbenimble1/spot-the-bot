@@ -286,6 +286,7 @@ button {
 .dropdown-content a:focus {
     background-color: var(--neon-cyan);
     color: var(--midnight-black);
+    box-shadow: var(--neon-cyan) 0 0 10px, var(--neon-cyan) 0 0 30px;
 }
 
 /* Show the dropdown menu on hover */
@@ -947,6 +948,7 @@ input[type=submit]:focus {
 .select-items div:focus {
   background-color: var(--neon-cyan);
   color: var(--midnight-black);
+  box-shadow: 0 0 10px var(--neon-cyan), 0 0 30px var(--neon-cyan);
 }
 
 #contact-title{
